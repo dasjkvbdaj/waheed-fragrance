@@ -815,6 +815,8 @@ Please reply to confirm that you want us to proceed with this order.`;
                     ? "border-l-blue-500"
                     : "border-l-green-500";
 
+                const orderDate = new Date(order.createdAt);
+
                 return (
                   <div
                     key={order.id}
@@ -842,8 +844,21 @@ Please reply to confirm that you want us to proceed with this order.`;
                             </span>
                           )}
                         </div>
-                        <p className="text-sm text-gray-400">
-                          {new Date(order.createdAt).toLocaleString()}
+                        <p className="inline-flex items-center gap-2 text-xs font-medium text-accent-gold/90 bg-white/5 border border-white/10 px-3 py-1 rounded-full mt-1">
+                          <span>
+                            {orderDate.toLocaleDateString("en-GB", {
+                              day: "numeric",
+                              month: "long",
+                              year: "numeric",
+                            })}
+                          </span>
+                          <span className="text-gray-500">•</span>
+                          <span className="text-gray-300">
+                            {orderDate.toLocaleTimeString("en-US", {
+                              hour: "numeric",
+                              minute: "2-digit",
+                            })}
+                          </span>
                         </p>
                       </div>
 
