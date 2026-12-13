@@ -275,7 +275,7 @@ export default function AdminPanelClient() {
       )
       .join("\n");
 
-    const message = `Hello, this is a confirmation message for your order #${order.orderId}:
+    const englishPart = `Hello, this is a confirmation message for your order #${order.orderId}:
 
 Items:
 ${itemsSummary}
@@ -284,6 +284,18 @@ Total: $${order.totalPrice.toFixed(2)}
 Delivery Address: ${order.fullDeliveryAddress}
 
 Please reply to confirm that you want us to proceed with this order.`;
+
+    const arabicPart = `مرحباً، هذه رسالة تأكيد لطلبك رقم #${order.orderId}:
+
+المنتجات:
+${itemsSummary}
+
+المجموع الكلي: $${order.totalPrice.toFixed(2)}
+عنوان التوصيل: ${order.fullDeliveryAddress}
+
+يرجى الرد لتأكيد رغبتك بالمتابعة وتجهيز هذا الطلب.`;
+
+    const message = `${englishPart}\n\n\n\n---\n\n\n\n${arabicPart}`;
 
     const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
