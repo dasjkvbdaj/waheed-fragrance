@@ -266,6 +266,15 @@ export default function AdminPanelClient() {
       return;
     }
 
+    const totalItemsCount = order.cartItems.reduce(
+      (sum, item) => sum + (item.quantity || 1),
+      0
+    );
+    const hasFreeDelivery = totalItemsCount >= 2;
+    const deliveryFee = hasFreeDelivery ? 0 : 4;
+    const subtotal = order.totalPrice;
+    const grandTotal = subtotal + deliveryFee;
+
     const itemsSummary = order.cartItems
       .map(
         (item) =>
@@ -275,12 +284,22 @@ export default function AdminPanelClient() {
       )
       .join("\n");
 
+    const englishDeliveryLine = hasFreeDelivery
+      ? "Delivery: Free ($0.00)"
+      : `Delivery: $${deliveryFee.toFixed(2)}`;
+
+    const arabicDeliveryLine = hasFreeDelivery
+      ? "التوصيل: مجاني ($0.00)"
+      : `التوصيل: $${deliveryFee.toFixed(2)}`;
+
     const englishPart = `Hello, this is a confirmation message for your order #${order.orderId}:
 
 Items:
 ${itemsSummary}
 
-Total: $${order.totalPrice.toFixed(2)}
+Subtotal: $${subtotal.toFixed(2)}
+${englishDeliveryLine}
+Total: $${grandTotal.toFixed(2)}
 Delivery Address: ${order.fullDeliveryAddress}
 
 Please reply to confirm that you want us to proceed with this order.`;
@@ -290,7 +309,9 @@ Please reply to confirm that you want us to proceed with this order.`;
 المنتجات:
 ${itemsSummary}
 
-المجموع الكلي: $${order.totalPrice.toFixed(2)}
+مجموع المنتجات: $${subtotal.toFixed(2)}
+${arabicDeliveryLine}
+المجموع الكلي: $${grandTotal.toFixed(2)}
 عنوان التوصيل: ${order.fullDeliveryAddress}
 
 يرجى الرد لتأكيد رغبتك بالمتابعة وتجهيز هذا الطلب.`;
